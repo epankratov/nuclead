@@ -1,0 +1,17 @@
+#!/bin/sh
+# PROVIDE: nuclead
+# REQUIRE: LOGIN
+# KEYWORD: shutdown
+. /etc/rc.subr
+name=nuclead
+rcvar=nuclead_enable
+load_rc_config "$name"
+: ${nuclead_enable:=NO}
+command=/usr/sbin/daemon
+pidfile=/var/run/nuclead.pid
+procname=/usr/local/sbin/nuclead
+command_args="-p $pidfile $procname --foreground"
+extra_commands="reload"
+start_precmd="nuclead_check"
+nuclead_check() { "$procname" --check-config; }
+run_rc_command "$1"

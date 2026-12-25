@@ -1,0 +1,28 @@
+[general]
+# milliseconds
+interval = 1000
+smoothing = 0.35
+hysteresis = 2
+restore_on_exit = yes
+
+[ring]
+enabled = yes
+mode = cpu
+brightness_min = 15
+brightness_max = 100
+
+[temperature]
+blue = 0
+cyan = 40
+green = 50
+yellow = 60
+pink = 70
+red = 80
+critical = 90
+
+[button]
+enabled = no
+mode = static
+brightness = 100
+behavior = solid
+color = blue
