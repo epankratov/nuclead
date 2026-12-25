@@ -13,7 +13,19 @@ This started with a FreeBSD kernel build. Across the room, you could watch the r
 | [nuclead](src/main.cpp) | C++20 daemon 0.2.0. Reads CPU counters and temperatures and writes only changed LED settings. |
 | Build tools | FreeBSD base make and compilers. Building the module also requires matching kernel sources in /usr/src. |
 
-The module and the 0.1.1 CPU display were tested on this machine. The 0.2.0 configuration and reload paths have been tested with simulated sysctls. Native 0.2.0 testing is pending. Other NUC models may use different firmware commands even if their WMI GUID matches.
+### Hardware test results
+
+On the NUC7i3BN running FreeBSD 15.2-RELEASE, **nuclead 0.2.0** passed configuration validation, started through rc.d and reloaded its configuration without changing PID. The daemon confirmed the reload in syslog:
+
+```text
+nuclead[33783]: Configuration reloaded
+```
+
+The kernel build described above used nuclead 0.1.1 with nucled 0.3. The ring tracked load without visible flicker and stayed red at 78 °C while cooling, as expected with 2 °C hysteresis. Pressing Ctrl+C restored the previous blinking green pattern.
+
+Automatic startup is configured. Verification after a reboot is still pending.
+
+Other NUC models may use different firmware commands even if their WMI GUID matches.
 
 ## Preview without touching the LEDs
 
